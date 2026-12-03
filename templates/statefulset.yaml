@@ -98,7 +98,7 @@ spec:
               subPath: config.json
               readOnly: true
             {{- if .Values.persistence.enabled }}
-            - name: data
+            - name: {{ .Values.persistence.claimTemplateName }}
               mountPath: /var/lib/stalwart
             {{- end }}
             {{- with .Values.extraVolumeMounts }}
@@ -116,7 +116,7 @@ spec:
   {{- if .Values.persistence.enabled }}
   volumeClaimTemplates:
     - metadata:
-        name: data
+        name: {{ .Values.persistence.claimTemplateName }}
         labels:
           recurring-job-group.longhorn.io/critical: enabled
       spec:

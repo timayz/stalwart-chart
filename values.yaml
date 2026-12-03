@@ -1,7 +1,7 @@
 # Container image.
 image:
   repository: stalwartlabs/stalwart
-  tag: "v0.16.27"
+  tag: "v1.2.3"
   pullPolicy: IfNotPresent
 
 # Number of pods in the StatefulSet.
@@ -92,6 +92,11 @@ service:
 # FoundationDB, S3-backed blob store, etc.).
 persistence:
   enabled: true
+  # Name of the volumeClaimTemplate: the PVC of pod N is
+  # <claimTemplateName>-<fullname>-N. The field is immutable on a
+  # StatefulSet, so a change of it means the StatefulSet is deleted
+  # first; the PVCs of the former name stay.
+  claimTemplateName: data
   accessMode: ReadWriteOnce
   storageClass: ""
   size: 20Gi
