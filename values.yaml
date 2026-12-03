@@ -99,7 +99,7 @@ persistence:
   claimTemplateName: data
   accessMode: ReadWriteOnce
   storageClass: ""
-  size: 20Gi
+  size: 5Gi
 
 # Resource requests and limits for the container.
 resources: {}
