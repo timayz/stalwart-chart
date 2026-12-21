@@ -40,51 +40,6 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1alpha2
 kind: TCPRoute
 metadata:
-  name: stalwart-submission
-  namespace: stalwart
-spec:
-  parentRefs:
-    - name: envoy
-      namespace: envoy-gateway-system
-      sectionName: submission
-  rules:
-    - backendRefs:
-        - name: stalwart-stalwart
-          port: 587
----
-apiVersion: gateway.networking.k8s.io/v1alpha2
-kind: TCPRoute
-metadata:
-  name: stalwart-imap
-  namespace: stalwart
-spec:
-  parentRefs:
-    - name: envoy
-      namespace: envoy-gateway-system
-      sectionName: imap
-  rules:
-    - backendRefs:
-        - name: stalwart-stalwart
-          port: 143
----
-apiVersion: gateway.networking.k8s.io/v1alpha2
-kind: TCPRoute
-metadata:
-  name: stalwart-pop3
-  namespace: stalwart
-spec:
-  parentRefs:
-    - name: envoy
-      namespace: envoy-gateway-system
-      sectionName: pop3
-  rules:
-    - backendRefs:
-        - name: stalwart-stalwart
-          port: 110
----
-apiVersion: gateway.networking.k8s.io/v1alpha2
-kind: TCPRoute
-metadata:
   name: stalwart-sieve
   namespace: stalwart
 spec:
